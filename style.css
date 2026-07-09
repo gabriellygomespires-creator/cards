@@ -1,0 +1,65 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 40px;
+}
+
+/* Organiza os cartões lado a lado */
+.cartoes {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Card */
+.cartao {
+    width: 250px;
+    height: 180px;
+    perspective: 1000px;
+}
+
+/* Parte que gira */
+.cartao-interno {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+}
+
+/* Efeito ao passar o mouse */
+.cartao:hover .cartao-interno {
+    transform: rotateY(180deg);
+}
+
+/* Frente e verso */
+.cartao-frente,
+.cartao-verso {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    box-sizing: border-box;
+    backface-visibility: hidden;
+}
+
+/* Frente */
+.cartao-frente {
+    background-color: #4CAF50;
+    color: white;
+}
+
+/* Verso */
+.cartao-verso {
+    background-color: #2196F3;
+    color: white;
+    transform: rotateY(180deg);
+}
